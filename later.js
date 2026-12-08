@@ -1,7 +1,7 @@
 later = function() {
   "use strict";
   const later = {
-    version: "1.0.1"
+    version: "1.0.2"
   };
   if (!Array.prototype.indexOf) {
     Array.prototype.indexOf = function(searchElement) {
@@ -1388,10 +1388,11 @@ later = function() {
         };
       }
       values = applyMin ? [ min ] : applyMax ? [ max ] : values;
-      const length = values.length;
+      const length = values.length, existing = new Set(curName);
       for (i = 0; i < length; i += 1) {
         const val = values[i];
-        if (curName.indexOf(val) < 0) {
+        if (!existing.has(val)) {
+          existing.add(val);
           curName.push(val);
         }
       }

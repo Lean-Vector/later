@@ -1,7 +1,7 @@
 later = function() {
   "use strict";
   const later = {
-    version: "1.0.1"
+    version: "1.0.2"
   };
   if (!Array.prototype.indexOf) {
     Array.prototype.indexOf = function(searchElement) {

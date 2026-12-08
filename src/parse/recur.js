@@ -51,10 +51,12 @@ later.parse.recur = function () {
     }
 
     values = applyMin ? [min] : applyMax ? [max] : values;
-    const length = values.length;
+    const length = values.length,
+      existing = new Set(curName);
     for (i = 0; i < length; i += 1) {
       const val = values[i];
-      if (curName.indexOf(val) < 0) {
+      if (!existing.has(val)) {
+        existing.add(val);
         curName.push(val);
       }
     }
